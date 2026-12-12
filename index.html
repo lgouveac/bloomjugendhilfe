@@ -185,32 +185,21 @@ tailwind.config = {
     </svg>
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10">
-    <div class="space-y-6 sm:space-y-8 text-center md:text-left" id="hero-content">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="space-y-6 sm:space-y-8 text-center max-w-4xl mx-auto" id="hero-content">
       <h1 class="font-headline text-3xl sm:text-5xl lg:text-7xl font-extrabold text-on-surface leading-[1.1] tracking-tight">
         Potenziale entfalten. <span class="text-primary italic">Gemeinsam</span> aufblühen.
       </h1>
-      <p class="text-base sm:text-xl text-on-surface-variant max-w-xl leading-relaxed mx-auto md:mx-0">
+      <p class="text-base sm:text-xl text-on-surface-variant max-w-2xl leading-relaxed mx-auto">
         Wir begleiten junge Menschen auf ihrem Weg in ein selbstbestimmtes Leben, mit Geduld, Vertrauen und individueller Förderung.
       </p>
-      <div class="flex flex-wrap gap-3 sm:gap-4 justify-center md:justify-start">
+      <div class="flex flex-wrap gap-3 sm:gap-4 justify-center">
         <a class="bg-primary text-on-primary px-6 sm:px-8 py-3 sm:py-4 rounded-full font-headline font-bold text-base sm:text-lg hover:scale-105 transition-all shadow-lg shadow-primary/10" href="#intro">
           Über uns
         </a>
         <a class="border border-outline-variant/30 text-primary px-6 sm:px-8 py-3 sm:py-4 rounded-full font-headline font-bold text-base sm:text-lg hover:bg-primary/5 transition-all" href="#arbeit">
           Unser Konzept
         </a>
-      </div>
-    </div>
-    <div class="relative mt-8 md:mt-0 flex justify-center" id="hero-image">
-      <div class="aspect-[4/5] w-[60%] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl relative z-10">
-        <img alt="Soft-focus close-up of blooming flowers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd2iJzLNTyDZSX8as6APlgXCXQKVjjkveYskNCZP1BO04kptqRXgdaUPhSVlm7qjXVMrIYS0NA6nZsZmZmlpYwSox1LQ-ZGjoM28w6TmQBlzVWOuF71KE5SBJVZtfZPNtsWZ4EGZmLlkWlfVXCBIzg9esNAsislXh0hLFqxjjfY4-pUBnBnIzpSjvZvO3v-vD8paqkKM_1I8peh_dEPA67kuvexKoLKu623SCYsGenX1jdTAgwb0iTmj5JFHgUV25cZrETCTI4E0s"/>
-      </div>
-      <!-- Floral overlay -->
-      <div class="flower-float absolute -bottom-10 sm:-bottom-16 -right-10 sm:-right-16 w-40 sm:w-64 h-40 sm:h-64 z-20 botanical-accent opacity-30" id="flower-hero-overlay">
-        <svg class="w-full h-full fill-none stroke-primary stroke-[0.8]" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 50 C60 20 80 20 90 50 C80 80 60 80 50 50 M50 50 C40 20 20 20 10 50 C20 80 40 80 50 50"></path>
-        </svg>
       </div>
     </div>
   </div>
@@ -681,10 +670,7 @@ const heroTL = gsap.timeline({ defaults: { ease: "power3.out" }});
 heroTL
   .from("#hero-content > *", {
     y: 60, opacity: 0, stagger: 0.15, duration: 1
-  })
-  .from("#hero-image", {
-    scale: 0.92, opacity: 0, duration: 1.4, ease: "power2.out"
-  }, "-=0.7");
+  });
 
 // --- Floating flowers (continuous gentle animation) ---
 document.querySelectorAll('.flower-float').forEach((el, i) => {
@@ -722,9 +708,6 @@ gsap.from("#flower-hero-right", {
 });
 gsap.from("#flower-hero-left", {
   scale: 0.4, opacity: 0, rotation: 15, duration: 2, ease: "elastic.out(1, 0.5)", delay: 0.8
-});
-gsap.from("#flower-hero-overlay", {
-  scale: 0, rotation: -90, opacity: 0, duration: 1.5, ease: "back.out(1.7)", delay: 1.2
 });
 
 // --- Parallax on hero flowers ---
